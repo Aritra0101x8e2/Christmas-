@@ -13,6 +13,7 @@
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
+<audio id="bgMusic" src="song-jinglebell.mpeg" loop preload="auto"></audio>
 <div id="ui"><button id="replay">🎄 Im Sorry my Love</button></div>
 
 <script type="module">
@@ -23,6 +24,16 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
+const music = document.getElementById('bgMusic');
+
+window.addEventListener('load', () => {
+  music.play().catch(() => {
+    // Browser may require user interaction before playing audio.
+  });
+});
+document.addEventListener('click', () => {
+  if (music.paused) music.play();
+}, { once: true });
 // ---------------------------------------------------------------- settings
 const WORDS = [
   'I Love You',

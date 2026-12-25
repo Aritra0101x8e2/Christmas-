@@ -14,7 +14,9 @@
 </head>
 <body>
 <audio id="bgMusic" src="song-jinglebell.mpeg" loop preload="auto"></audio>
-<div id="ui"><button id="replay">🎄 Im Sorry my Love</button></div>
+<div id="ui">
+  <button id="replay">🎄 Merry Christmas Love</button>
+</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -34,6 +36,20 @@ window.addEventListener('load', () => {
 document.addEventListener('click', () => {
   if (music.paused) music.play();
 }, { once: true });
+
+const replayButton = document.getElementById('replay');
+
+const messages = [
+  '🎄 Merry Christmas Love ❤️',
+  '❤️ I’m Sorry for Yesterday'
+];
+
+let messageIndex = 0;
+
+setInterval(() => {
+  messageIndex = (messageIndex + 1) % messages.length;
+  replayButton.textContent = messages[messageIndex];
+}, 5000);
 // ---------------------------------------------------------------- settings
 const WORDS = [
   'I Love You',
